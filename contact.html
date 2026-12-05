@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact · AP Studio</title>
+  <meta name="description" content="Tell AP Studio about your idea, your business or your project." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" href="assets/favicon-32.png?v=20261204c" sizes="32x32" type="image/png" />
+  <link rel="icon" href="assets/favicon-192.png?v=20261204c" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261204c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261205c" />
+  <style>
+    html, body { background: #050507; }
+    body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
+    .cbg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .cpage { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(40px, 8vw, 140px); align-items: center; padding: 120px var(--pad) 90px; max-width: 1600px; margin: 0 auto; }
+    .cinfo { display: grid; gap: 22px; align-content: start; }
+    .ctitle { font: 600 clamp(52px, 5.8vw, 100px)/.94 var(--f-display); letter-spacing: -.05em; margin: 0; }
+    .ctitle span { color: var(--muted); }
+    .clead { color: rgba(241,238,233,.72); font-size: 16px; line-height: 1.65; max-width: 30em; margin: 0; }
+    .clead a { color: var(--text); border-bottom: 1px solid var(--accent); transition: color .25s; }
+    .clead a:hover { color: var(--accent); }
+    .csocial { display: flex; gap: 22px; flex-wrap: wrap; font: 500 11px/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    .csocial a { transition: color .25s; } .csocial a:hover { color: var(--text); }
+    .cform { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 22px 14px; }
+    .f { display: grid; gap: 9px; } .f--full { grid-column: 1 / -1; }
+    .f label { font: 500 11px/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(241,238,233,.85); }
+    .f label i { font-style: normal; color: var(--dim); letter-spacing: .1em; text-transform: none; }
+    .f input, .f textarea { font: 400 16px/1.4 var(--f-body); color: var(--text); background: rgba(10,10,13,.78); border: 1px solid rgba(241,238,233,.16); border-radius: 2px;
+      padding: 14px; outline: none; transition: border-color .25s, background .25s; width: 100%; }
+    .f textarea { min-height: 150px; resize: vertical; }
+    .f input::placeholder, .f textarea::placeholder { color: rgba(241,238,233,.32); }
+    .f input:focus, .f textarea:focus { border-color: var(--accent); background: rgba(16,16,20,.92); }
+    .f input[aria-invalid="true"], .f textarea[aria-invalid="true"] { border-color: #ff5a4a; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .cform__foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .send { display: inline-flex; align-items: center; gap: 12px; padding: 16px 22px; border: 0; border-radius: 2px; background: #f3efe9; color: #0a0a0c;
+      font: 500 12px/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; cursor: pointer; transition: background .3s, box-shadow .3s; }
+    .send::before { content: ""; width: 8px; height: 8px; background: var(--accent); transition: background .3s, transform .4s; }
+    .send:hover { background: var(--accent); box-shadow: 0 14px 34px -12px rgba(255,106,43,.9); }
+    .send:hover::before { background: #0a0a0c; transform: rotate(45deg); }
+    .send:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .send[disabled] { opacity: .6; cursor: progress; }
+    .cstatus { font: 400 14px/1.5 var(--f-body); color: var(--muted); margin: 0; min-height: 1.5em; }
+    .cstatus.is-ok { color: #8cf0b4; } .cstatus.is-err { color: #ff8a7a; }
+    .back { position: fixed; left: var(--pad); bottom: 28px; z-index: 5; font: 500 11px/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); transition: color .25s; }
+    .back:hover { color: var(--text); }
+    .topbar { position: fixed; }
+    @media (max-width: 860px) {
+      .cpage { grid-template-columns: 1fr; padding-top: 110px; gap: 48px; align-items: start; }
+      .cform { grid-template-columns: 1fr; }
+      .back { position: static; display: block; padding: 0 var(--pad) 40px; position: relative; z-index: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar__brand topbar__brand--logo" href="index.html#home" aria-label="AP Studio, home"><svg class="topbar__logo" viewBox="0.00 2.40 100.00 95.21" width="38" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8.81" stroke-linecap="butt" stroke-linejoin="round"><path d="M67.98 93.20 C67.98 87.38 67.98 81.55 67.98 75.73 C67.98 69.90 67.98 64.08 67.98 58.26 C67.98 52.43 67.98 45.98 67.98 40.78 C67.98 35.59 67.98 30.81 67.98 27.09 C67.98 23.37 68.01 20.83 67.98 18.47 C67.96 16.12 68.07 14.42 67.84 12.96 C67.60 11.50 67.23 10.62 66.58 9.71 C65.93 8.80 64.93 7.97 63.92 7.49 C62.91 7.00 61.65 6.75 60.53 6.81 C59.41 6.86 58.15 7.24 57.19 7.82 C56.23 8.41 55.53 9.11 54.77 10.29 C54.01 11.48 53.53 12.94 52.64 14.94 C51.75 16.94 50.82 19.15 49.45 22.30 C48.07 25.44 46.41 29.22 44.41 33.81 C42.41 38.40 39.81 44.35 37.44 49.83 C36.85 51.20 36.24 52.63 35.61 54.08"/><path d="M27.16 73.89 C26.43 75.62 25.77 77.19 25.15 78.62 C23.78 81.81 23.00 84.10 21.97 85.86 C20.93 87.62 20.15 88.37 18.92 89.17 C17.68 89.97 16.06 90.53 14.56 90.65 C13.06 90.78 11.32 90.52 9.94 89.91 C8.56 89.30 7.19 88.19 6.28 86.99 C5.38 85.80 4.72 84.20 4.50 82.73 C4.28 81.25 4.44 79.58 4.98 78.15 C5.51 76.73 6.36 75.41 7.72 74.19 C9.09 72.97 10.44 72.12 13.17 70.83 C15.89 69.55 19.67 68.00 24.06 66.48 C28.44 64.95 34.09 62.92 39.47 61.68 C44.86 60.44 50.32 59.67 56.36 59.03 C57.47 58.91 58.65 58.82 59.89 58.73"/><path d="M76.07 57.78 C80.57 57.29 82.27 57.22 84.92 55.86 C87.64 54.47 90.28 52.16 92.04 49.47 C93.79 46.79 95.10 43.05 95.47 39.76 C95.84 36.46 95.36 32.74 94.26 29.71 C93.17 26.68 91.18 23.67 88.89 21.59 C86.60 19.52 83.91 18.07 80.52 17.26 C77.13 16.45 72.55 16.91 68.56 16.73"/></g><path d="M67.98 49.53L76.36 57.92L67.98 66.30L59.60 57.92Z" fill="#ff6a2b"/></svg></a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="index.html#services">What I do</a>
+      <a href="index.html#manifesto">Manifesto</a>
+      <a href="index.html#work">Work</a>
+    </nav>
+    <a class="topcta topcta--v2 is-active" href="contact.html" aria-current="page"><span class="topcta__t">Contact</span><span class="topcta__i" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </header>
+
+  <canvas class="cbg" data-cbg aria-hidden="true"></canvas>
+
+  <main class="cpage">
+    <div class="cinfo">
+      <span class="section__index mono">Contact</span>
+      <h1 class="ctitle">Let’s make it <span>real.</span></h1>
+      <p class="clead">Tell me about your idea, your business or what you have in mind. Every message comes straight to me.</p>
+      <p class="clead">Prefer email? Write to <a href="mailto:hello@apstudix.com
+        ">hello@apstudix.com</a></p>
+      <div class="csocial">
+        <a href="https://www.youtube.com/@Adripstxdio" target="_blank" rel="noopener">YouTube ↗</a>
+        <a href="https://www.instagram.com/apstudix" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://x.com/a4drip" target="_blank" rel="noopener">X ↗</a>
+      </div>
+    </div>
+
+    <form class="cform" data-cform novalidate>
+      <div class="f">
+        <label for="c-name">Your name</label>
+        <input id="c-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required />
+      </div>
+      <div class="f">
+        <label for="c-email">Your email</label>
+        <input id="c-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
+      </div>
+      <div class="f f--full">
+        <label for="c-company">Business or project <i>(optional)</i></label>
+        <input id="c-company" name="company" type="text" autocomplete="organization" placeholder="Your business, brand or project name" />
+      </div>
+      <div class="f f--full">
+        <label for="c-msg">Your message</label>
+        <textarea id="c-msg" name="message" placeholder="Tell me about the project…" required></textarea>
+      </div>
+      <label class="hp" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" /></label>
+      <div class="cform__foot">
+        <button class="send" type="submit">Send message</button>
+        <p class="cstatus" data-cstatus role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </main>
+
+  <a class="back" href="index.html#home">← Back to AP Studio</a>
+
+  <script>
+  (function () {
+    /* ---- Form: Web3Forms when a key is set, otherwise it opens an email draft ---- */
+    var WEB3FORMS_KEY = "";   // paste the Web3Forms access key here
+    var TO = "hello@apstudix.com";
+    var form = document.querySelector("[data-cform]"), status = document.querySelector("[data-cstatus]");
+    var btn = form.querySelector(".send");
+    function say(msg, kind) { status.textContent = msg; status.className = "cstatus" + (kind ? " is-" + kind : ""); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bad = null;
+      ["name", "email", "message"].forEach(function (n) {
+        var el = form.elements[n], v = el.value.trim();
+        var ok = v && (n !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        el.setAttribute("aria-invalid", ok ? "false" : "true");
+        if (!ok && !bad) bad = el;
+      });
+      if (bad) { say(bad.name === "email" ? "Please check your email address." : "Please fill in your name, email and message.", "err"); bad.focus(); return; }
+      if (form.elements.botcheck.checked) return;
+      var d = { name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), company: form.elements.company.value.trim(), message: form.elements.message.value.trim() };
+      if (!WEB3FORMS_KEY) {
+        var body = d.message + "\n\n— " + d.name + (d.company ? " · " + d.company : "") + "\n" + d.email;
+        location.href = "mailto:" + TO + "?subject=" + encodeURIComponent("Hi AP Studio, from " + d.name) + "&body=" + encodeURIComponent(body);
+        say("Your email app should open with the message ready to send.", "ok");
+        return;
+      }
+      btn.disabled = true; say("Sending…");
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: "New message from " + d.name + " · AP Studio", from_name: "AP Studio website", replyto: d.email,
+          name: d.name, email: d.email, company: d.company || "—", message: d.message })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.success) throw new Error(j.message || "error");
+        form.reset(); say("Thanks, " + d.name.split(" ")[0] + ". Your message is on its way.", "ok");
+      }).catch(function () {
+        say("It could not be sent. Please write to " + TO + ".", "err");
+      }).then(function () { btn.disabled = false; });
+    });
+
+    /* ---- Background animation ---- */
+    var cv = document.querySelector("[data-cbg]"), ctx = cv.getContext("2d");
+    var mode = "1";  // drifting dot map (his pick); "2" embers and "3" breathing grid kept as alternatives
+    var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var W, H, DPR, mx = -9999, my = -9999, sx = -9999, sy = -9999, embers = [];
+    addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+    function resize() {
+      DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      embers = []; for (var i = 0; i < (W < 760 ? 40 : 90); i++) embers.push(newEmber(true));
+    }
+    function newEmber(any) { return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, v: 0.15 + Math.random() * 0.35, s: 0.8 + Math.random() * 1.8, ph: Math.random() * 6.28, a: 0.25 + Math.random() * 0.5 }; }
+    resize(); addEventListener("resize", resize);
+    function field(x, y, t) {
+      return Math.sin(x * .0062 + t * .12) + Math.sin(y * .0081 + x * .0023 - t * .09) + Math.sin((x + y) * .0039 + t * .07) + Math.sin(x * .0021 - y * .0047) * 1.3;
+    }
+    function frame(ms) {
+      var t = reduced ? 20 : ms / 1000;
+      sx += (mx - sx) * 0.08; sy += (my - sy) * 0.08;
+      ctx.clearRect(0, 0, W, H);
+      if (mode === "1") {            // drifting dotted "map": clusters slowly flow, warm light follows the cursor
+        var st = W < 760 ? 8 : 7;
+        for (var y = 0; y < H; y += st) for (var x = 0; x < W; x += st) {
+          var v = field(x, y, t); if (v < 1.05) continue;
+          var d = Math.hypot(x - sx, y - sy), warm = Math.max(0, 1 - d / 260);
+          var a = Math.min(.5, (v - 1.05) * .42) + warm * .45;
+          ctx.fillStyle = warm > 0.02 ? "rgba(255," + (180 - warm * 74 | 0) + "," + (150 - warm * 107 | 0) + "," + a.toFixed(3) + ")" : "rgba(241,238,233," + a.toFixed(3) + ")";
+          ctx.fillRect(x, y, 1.6, 1.6);
+        }
+      } else if (mode === "2") {     // embers: tiny warm dots rising slowly, soft glow at the bottom
+        var g = ctx.createRadialGradient(W * .2, H * 1.05, 10, W * .2, H * 1.05, H * .9);
+        g.addColorStop(0, "rgba(255,106,43,.16)"); g.addColorStop(1, "rgba(255,106,43,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        for (var i = 0; i < embers.length; i++) {
+          var e = embers[i];
+          if (!reduced) { e.y -= e.v; e.x += Math.sin(t * .6 + e.ph) * .18; }
+          if (e.y < -10) embers[i] = e = newEmber(false);
+          var fade = Math.min(1, e.y / (H * .9)), tw = .6 + .4 * Math.sin(t * 2 + e.ph);
+          ctx.fillStyle = "rgba(255," + (120 + (e.ph * 10 | 0)) + ",60," + (e.a * fade * tw).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(e.x, e.y, e.s, 0, 6.283); ctx.fill();
+        }
+      } else {                       // breathing dot grid: a slow wave of light, warm halo under the cursor
+        var st2 = 22;
+        for (var y2 = st2 / 2; y2 < H; y2 += st2) for (var x2 = st2 / 2; x2 < W; x2 += st2) {
+          var wave = Math.sin(x2 * .006 + y2 * .004 - t * .8) * .5 + .5;
+          var d2 = Math.hypot(x2 - sx, y2 - sy), warm2 = Math.max(0, 1 - d2 / 220);
+          var a2 = .06 + Math.pow(wave, 3) * .22 + warm2 * .5, r = 0.9 + Math.pow(wave, 3) * .6 + warm2 * 1.2;
+          ctx.fillStyle = warm2 > .02 ? "rgba(255,130,70," + a2.toFixed(3) + ")" : "rgba(241,238,233," + a2.toFixed(3) + ")";
+          ctx.fillRect(x2 - r / 2, y2 - r / 2, r, r);
+        }
+      }
+      if (!reduced || mode !== "2") requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>

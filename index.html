@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AP Studio · Web design, SaaS &amp; 3D</title>
+  <meta name="description" content="AP Studio designs and builds websites, tools, films and 3D experiences." />
+  <meta name="theme-color" content="#08080a" />
+  <link rel="icon" href="assets/favicon-32.png?v=20261204c" sizes="32x32" type="image/png" />
+  <link rel="icon" href="assets/favicon-192.png?v=20261204c" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261204c" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AP Studio" />
+  <meta property="og:description" content="Create to achieve." />
+  <meta property="og:image" content="assets/img/og-cover.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261205c" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AP Studio",
+    "slogan": "Create to achieve.",
+    "email": "mailto:hello@apstudix.com",
+    "knowsAbout": ["Web design", "Web development", "SaaS", "Video editing"],
+    "sameAs": ["https://www.youtube.com/@Adripstxdio", "https://www.instagram.com/apstudix", "https://x.com/a4drip"]
+  }
+  </script>
+</head>
+<body>
+  <!-- ============ Escena 3D (fija, detrás del contenido) ============ -->
+  <!-- Fondo de cine de la portada (detrás de la escena 3D) -->
+  <div class="backdrop" data-backdrop aria-hidden="true">
+    <div class="cine__bg"></div>
+    <div class="cine__haze"><i></i><i></i><i></i></div>
+  </div>
+  <canvas class="stage" data-stage aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" data-progress aria-hidden="true"></div>
+
+  <!-- ============ Barra superior ============ -->
+  <header class="topbar" data-topbar>
+    <a class="topbar__brand topbar__brand--logo" href="#home" aria-label="AP Studio, home"><svg class="topbar__logo" viewBox="0.00 2.40 100.00 95.21" width="38" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8.81" stroke-linecap="butt" stroke-linejoin="round"><path d="M67.98 93.20 C67.98 87.38 67.98 81.55 67.98 75.73 C67.98 69.90 67.98 64.08 67.98 58.26 C67.98 52.43 67.98 45.98 67.98 40.78 C67.98 35.59 67.98 30.81 67.98 27.09 C67.98 23.37 68.01 20.83 67.98 18.47 C67.96 16.12 68.07 14.42 67.84 12.96 C67.60 11.50 67.23 10.62 66.58 9.71 C65.93 8.80 64.93 7.97 63.92 7.49 C62.91 7.00 61.65 6.75 60.53 6.81 C59.41 6.86 58.15 7.24 57.19 7.82 C56.23 8.41 55.53 9.11 54.77 10.29 C54.01 11.48 53.53 12.94 52.64 14.94 C51.75 16.94 50.82 19.15 49.45 22.30 C48.07 25.44 46.41 29.22 44.41 33.81 C42.41 38.40 39.81 44.35 37.44 49.83 C36.85 51.20 36.24 52.63 35.61 54.08"/><path d="M27.16 73.89 C26.43 75.62 25.77 77.19 25.15 78.62 C23.78 81.81 23.00 84.10 21.97 85.86 C20.93 87.62 20.15 88.37 18.92 89.17 C17.68 89.97 16.06 90.53 14.56 90.65 C13.06 90.78 11.32 90.52 9.94 89.91 C8.56 89.30 7.19 88.19 6.28 86.99 C5.38 85.80 4.72 84.20 4.50 82.73 C4.28 81.25 4.44 79.58 4.98 78.15 C5.51 76.73 6.36 75.41 7.72 74.19 C9.09 72.97 10.44 72.12 13.17 70.83 C15.89 69.55 19.67 68.00 24.06 66.48 C28.44 64.95 34.09 62.92 39.47 61.68 C44.86 60.44 50.32 59.67 56.36 59.03 C57.47 58.91 58.65 58.82 59.89 58.73"/><path d="M76.07 57.78 C80.57 57.29 82.27 57.22 84.92 55.86 C87.64 54.47 90.28 52.16 92.04 49.47 C93.79 46.79 95.10 43.05 95.47 39.76 C95.84 36.46 95.36 32.74 94.26 29.71 C93.17 26.68 91.18 23.67 88.89 21.59 C86.60 19.52 83.91 18.07 80.52 17.26 C77.13 16.45 72.55 16.91 68.56 16.73"/></g><path d="M67.98 49.53L76.36 57.92L67.98 66.30L59.60 57.92Z" fill="#ff6a2b"/></svg></a>
+    <nav class="topnav" data-topnav aria-label="Sections">
+      <span class="topnav__glow" data-topnav-glow aria-hidden="true"></span>
+      <a href="#services">What I do</a>
+      <a href="#manifesto">Manifesto</a>
+      <a href="#work">Work</a>
+    </nav>
+    <a class="topcta topcta--v2 magnetic" href="contact.html" data-topcta><span class="topcta__t">Contact</span><span class="topcta__i" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </header>
+
+  <!-- ============ Dock inferior ============ -->
+  <nav class="dock" data-dock aria-label="Main">
+    <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>
+    <a href="#services"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>What I do</span></a>
+    <a href="#work"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg><span>Work</span></a>
+    <a href="contact.html" class="dock__cta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
+  </nav>
+
+  <main>
+    <!-- ============ 00 · PORTADA DE CINE ============ -->
+    <section class="cine cine--ascii" id="home" data-scene="sphere" data-side="center" data-alpha="0">
+      <div class="cine__sticky">
+        <canvas class="ascii" data-ascii aria-hidden="true"></canvas>
+        <div class="cine__media" data-cine>
+          <div class="cine__vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="cine__phase hero3__left" data-phase="0,0,0.04,0.34">
+          <h1 class="cine__title">AP Studio<span class="hero3__dot">.</span></h1>
+        </div>
+
+        <div class="cine__phase hero3__right" data-phase="0,0,0.04,0.34">
+          <p class="hero3__l1">Create to achieve.</p>
+          <p class="hero3__l2">Each frame, a part of my mind.</p>
+        </div>
+
+        <div class="hero3__foot mono" data-phase="0,0,0.02,0.2">
+          <span class="hero3__est">Est. 2026</span>
+          <a class="hero3__work" href="#work">See my work <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Tres actos = «What I do» (id services): sección sticky guiada por el scroll — Web Design · Motion & Video · Interactive 3D (initActs en main.js) ============ -->
+    <section class="acts" id="services" data-acts data-scene="knot" data-side="center" data-alpha="0" aria-label="What AP Studio does: web design, motion and video, interactive 3D">
+      <div class="acts__sticky">
+        <div class="wrap acts__grid">
+          <div class="acts__left">
+            <p class="acts__count mono" aria-hidden="true"><span class="acts__cwin"><span class="acts__croll" data-acts-num><b>01</b><b>02</b><b>03</b></span></span><i>/ 03</i></p>
+            <div class="acts__titles">
+              <h2 class="acts__title" data-act-title><span class="acts__line"><span>Web</span></span> <span class="acts__line"><span>Design</span></span></h2>
+              <h2 class="acts__title" data-act-title><span class="acts__line"><span>Motion</span></span> <span class="acts__line"><span>&amp; Video</span></span></h2>
+              <h2 class="acts__title" data-act-title><span class="acts__line"><span>Interactive</span></span> <span class="acts__line"><span>3D</span></span></h2>
+            </div>
+          </div>
+          <div class="acts__right" aria-hidden="true">
+            <div class="acts__stage" data-acts-stage>
+              <canvas class="acts__gl" data-acts-gl></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="wrap acts__progress mono" aria-hidden="true">
+          <span class="acts__seg" data-acts-seg><b>01 <em>Web Design</em></b><i></i></span>
+          <span class="acts__seg" data-acts-seg><b>02 <em>Motion &amp; Video</em></b><i></i></span>
+          <span class="acts__seg" data-acts-seg><b>03 <em>Interactive 3D</em></b><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 00 · MANIFIESTO (vídeo «AP Studio Drop») ============ -->
+    <section class="manifesto" id="manifesto" data-scene="knot" data-side="center" data-alpha="0">
+      <div class="wrap">
+        <header class="manifesto__head">
+          <span class="section__index mono reveal">00 — The manifesto</span>
+          <h2 class="manifesto__title reveal">The <span class="serif">Beginning.</span></h2>
+        </header>
+
+        <figure class="mplayer reveal" data-mplayer>
+          <div class="mplayer__frame" data-mp-frame>
+            <video class="mplayer__video" data-mp-video playsinline muted preload="none" poster="assets/img/gallery/drop-poster-169.webp"
+                   disablepictureinpicture disableremoteplayback aria-label="AP Studio Drop, the AP Studio manifesto film"></video>
+            <div class="mplayer__shade" aria-hidden="true"></div>
+
+            <button class="mplayer__watch" type="button" data-mp-watch>
+              <span class="mplayer__play" aria-hidden="true"></span>
+              <span class="mplayer__watch-text"><span data-mp-watch-label>Watch with sound</span><span class="mplayer__dur mono">0:38</span></span>
+            </button>
+
+            <div class="mplayer__ctrl mono">
+              <button class="mplayer__btn" type="button" data-mp-sound aria-pressed="false" hidden><span class="intro__eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-mp-sound-label>Sound on</span></button>
+              <button class="mplayer__btn mplayer__btn--icon" type="button" data-mp-full aria-label="Full screen" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </button>
+            </div>
+            <div class="mplayer__bar" aria-hidden="true"><i data-mp-progress></i></div>
+          </div>
+          <figcaption class="mplayer__cap mono">
+            <span><i></i>00 · Short film — “AP Studio Drop”</span>
+            <span>On-screen words in Spanish · best with sound</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 01 · TRABAJOS ============ -->
+    <section class="works" id="work" data-scene="knot" data-side="right" data-alpha="0">
+      <!-- Archivo en movimiento (v7): una portada por obra, en espiral o en órbita; los clips *-preview.mp4 suenan dentro de la tarjeta en foco (archive.js) -->
+      <div class="archive" data-archive>
+        <header class="wrap archive__head">
+          <div class="archive__titles">
+            <span class="section__index mono">01 — Selected work</span>
+            <h2 class="section__title">Discover my <span class="serif">universe.</span></h2>
+          </div>
+          <p class="archive__text">Films and images, in motion. Drag to explore, click a piece to open it.</p>
+        </header>
+
+        <div class="archive__stage" data-archive-stage data-mode="orbit" tabindex="0" aria-label="Selected work. Use the arrow keys to turn, Enter to open.">
+          <canvas class="archive__gl" data-archive-gl aria-hidden="true"></canvas>
+          <span class="archive__grain" aria-hidden="true"></span>
+
+          <span class="archive__c archive__c--tl mono" aria-hidden="true">AP Studio ®</span>
+          <span class="archive__c archive__c--tr mono" aria-hidden="true">Archive — N.º 05</span>
+          <span class="archive__c archive__c--bl mono" aria-hidden="true">Drag to explore</span>
+          <span class="archive__c archive__c--br mono" aria-hidden="true">Motion study / Orbit</span>
+          <span class="archive__cross archive__cross--t" aria-hidden="true"></span>
+          <span class="archive__cross archive__cross--b" aria-hidden="true"></span>
+          <span class="archive__ruler archive__ruler--l" aria-hidden="true"></span>
+          <span class="archive__ruler archive__ruler--r" aria-hidden="true"></span>
+
+          <nav class="archive__index" aria-label="Works" data-archive-index>
+            <button type="button" data-go="0" tabindex="-1"><span class="mono">01</span><b>Anthropic Tribute</b></button>
+            <button type="button" data-go="1" tabindex="-1"><span class="mono">02</span><b>Now or Never</b></button>
+            <button type="button" data-go="2" tabindex="-1"><span class="mono">03</span><b>AP Studio Drop</b></button>
+            <button type="button" data-go="3" tabindex="-1"><span class="mono">04</span><b>Space is closer</b></button>
+            <button type="button" data-go="4" tabindex="-1"><span class="mono">05</span><b>Next piece</b></button>
+          </nav>
+          <div class="archive__count" aria-hidden="true"><span class="archive__cwin"><span class="archive__cnum" data-archive-cnum>01</span></span><span class="archive__ctot mono">/ 05</span></div>
+
+          <p class="archive__now" data-archive-now aria-live="polite"><span class="archive__nin" data-archive-nin><b class="mono archive__nno">N.º 01</b><span class="archive__nt"><span>Anthropic Tribute</span><em>AI has risen</em></span><i class="mono archive__nmeta">Spec spot · 0:39</i></span><span class="archive__prog" data-archive-prog></span></p>
+
+          <!-- Same order as "works" in lib/manifest.js -->
+          <ol class="archive__list" data-archive-list>
+            <li><button type="button" data-open="anthropic" data-no="N.º 01" data-title="Anthropic Tribute" data-sub="AI has risen" data-meta="Spec spot · 0:39" aria-label="Watch Anthropic Tribute, AI has risen"><img src="./assets/img/gallery/anthropic-tribute-poster-s.webp?v=2" alt="" loading="lazy" /><span>N.º 01 · Anthropic Tribute</span></button></li>
+            <li><button type="button" data-open="nowornever" data-no="N.º 02" data-title="Now or Never" data-sub="cinema tribute" data-meta="Film · 0:48" aria-label="Watch Now or Never, cinema tribute"><img src="./assets/img/gallery/now-or-never-poster-s.webp" alt="" loading="lazy" /><span>N.º 02 · Now or Never</span></button></li>
+            <li><button type="button" data-open="drop" data-no="N.º 03" data-title="AP Studio Drop" data-sub="the manifesto" data-meta="Short film · 0:38" aria-label="Watch AP Studio Drop, the manifesto short film"><img src="./assets/img/gallery/drop-poster-s.webp" alt="" loading="lazy" /><span>N.º 03 · AP Studio Drop</span></button></li>
+            <li><button type="button" data-open="spacex" data-no="N.º 04" data-title="Space is closer" data-sub="SpaceX tribute" data-meta="Image · Fan art" aria-label="View Space is closer than you think, SpaceX fan art"><img src="./assets/img/gallery/space-closer-s.webp" alt="" loading="lazy" /><span>N.º 04 · Space is closer</span></button></li>
+            <li><button type="button" data-open="next" data-no="N.º 05" data-title="Next piece" data-sub="in progress" data-meta="On the easel" aria-label="View the next piece, still in progress"><img src="./assets/img/gallery/next-v1-s.webp" alt="" loading="lazy" /><span>N.º 05 · Next piece</span></button></li>
+          </ol>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ Forma líquida (flow.js): la segunda escena 3D, en su propia caja entre los dos titulares ============ -->
+    <section class="orbit-section" data-scene="orbit" data-side="center" data-alpha="0">
+      <div class="wrap">
+        <p class="orbit-section__top reveal">Every interaction <span class="serif">tells a story.</span></p>
+        <div class="flow" data-flow aria-hidden="true">
+          <span class="flow__ring" data-flow-ring></span>
+          <canvas class="flow__gl" data-flow-gl></canvas>
+          <div class="flow__labels" data-flow-labels></div>
+        </div>
+        <p class="orbit-section__bottom reveal">From ideas <span class="serif">to reality.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ 03 · CONTACTO + REDES (2026-11-26) ============ -->
+    <section class="section section--contact" id="contact" data-scene="globe" data-side="center" data-alpha="0">
+      <div class="wrap">
+        <div class="contact contact--panel">
+          <div class="cpanel reveal">
+            <canvas class="cpanel__bg" data-cpanel-bg aria-hidden="true"></canvas>
+            <span class="section__index mono">02 — Contact</span>
+            <h2 class="contact__title">Thanks for <br /><span class="serif">stopping by.</span></h2>
+            <p class="section__lead">If you want to talk through an idea, work on something together or just say hi, my inbox is always open.</p>
+            <div class="cpanel__row">
+              <a class="cpill magnetic" href="contact.html"><span>Send me a message</span><i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+              <button class="contact__copy" type="button" data-copy="hello@apstudix.com" aria-label="Copy my email">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg>
+                <span>hello@apstudix.com</span>
+              </button>
+            </div>
+          </div>
+          <div class="cstrip reveal">
+            <a href="https://www.youtube.com/@Adripstxdio" target="_blank" rel="noopener" data-link="youtube"><span class="mono">YouTube</span><b>@Adripstxdio</b><em aria-hidden="true">↗</em></a>
+            <a href="https://www.instagram.com/apstudix" target="_blank" rel="noopener" data-link="instagram"><span class="mono">Instagram</span><b>@apstudix</b><em aria-hidden="true">↗</em></a>
+            <a href="https://x.com/a4drip" target="_blank" rel="noopener" data-link="x"><span class="mono">X</span><b>@a4drip</b><em aria-hidden="true">↗</em></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ v8.9 · Closing: one framed panoramic still (2.25:1), an editorial bar under it. Contained zoom on scroll (initClosing) ============ -->
+    <section class="closing" data-closing data-scene="globe" data-side="center" data-alpha="0" aria-label="Create to achieve">
+      <figure class="closing__frame" data-closing-frame>
+        <img class="closing__img" data-closing-img src="assets/img/closing-blimp.webp" width="1376" height="768" loading="lazy" decoding="async"
+             alt="A man in a white suit stands in a dark glass room at dusk, facing the sea, while a blimp in the sky reads Create to achieve." />
+      </figure>
+      <div class="closing__bar">
+        <div class="closing__words">
+          <p class="closing__eyebrow mono">Final frame · 2.25:1</p>
+          <p class="closing__line">The best is <em>yet to come.</em></p>
+        </div>
+        <a class="closing__cta mono" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <span class="footer__mono">AP</span>
+        <p>AP Studio<br /><span class="muted">Design, development and 3D</span></p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#services">What I do</a>
+        <a href="#work">Work</a>
+          <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer__meta mono">
+        <span>© <span data-year>2026</span> AP Studio</span>
+        <span class="footer__ver">v8.9 · Updated December 2026</span>
+        <a href="#home" class="footer__top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Sala de visionado: la obra en grande al hacer clic ============ -->
+  <div class="vroom" data-vroom role="dialog" aria-modal="true" aria-label="Viewing room" hidden>
+    <div class="vroom__light" aria-hidden="true"></div>
+    <div class="vroom__top mono">
+      <span>Viewing room · <span data-vroom-count>01 / 05</span></span>
+      <button class="vroom__close" type="button" data-vroom-close>Close <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="vroom__stage" data-vroom-stage></div>
+    <div class="vroom__info" data-vroom-info></div>
+    <div class="vroom__nav mono">
+      <button type="button" data-vroom-prev aria-label="Previous work"><span aria-hidden="true">←</span> Previous</button>
+      <span class="vroom__keys">Esc to close · ← → to walk</span>
+      <button type="button" data-vroom-next aria-label="Next work">Next <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+
+  <!-- Cada obra, tal y como se ve en la sala de visionado -->
+  <template data-work="anthropic">
+    <div class="vroom__media vroom__media--film">
+      <video muted loop playsinline autoplay poster="assets/img/gallery/anthropic-tribute-poster.webp?v=2" data-src="assets/video/anthropic-tribute-720.mp4?v=2" data-src-hd="assets/video/anthropic-tribute-1080.mp4?v=2"></video>
+    </div>
+    <div class="vroom__text">
+      <span class="vroom__no mono">N.º 01 · Video</span>
+      <h3 class="vroom__title">Anthropic Tribute — AI has risen</h3>
+      <p class="vroom__meta">AP Studio, 2026<br /><em>Spec spot · 0:39 · Concept, not commissioned</em></p>
+      <p class="vroom__desc">Five questions about a world where the unusual thing is not being able to do something, from Mt Fuji to the Moon. Edit, motion design and type made in the studio. An unofficial tribute, not made for or endorsed by Anthropic; the footage and music belong to their owners.</p>
+      <div class="vroom__actions">
+        <button class="btn btn--solid btn--sm" type="button" data-vroom-sound>Watch with sound <span aria-hidden="true">▶</span></button>
+      </div>
+    </div>
+  </template>
+  <template data-work="nowornever">
+    <div class="vroom__media vroom__media--film">
+      <video muted loop playsinline autoplay poster="assets/img/gallery/now-or-never-poster.webp" data-src="assets/video/now-or-never-720.mp4" data-src-hd="assets/video/now-or-never-1080.mp4"></video>
+    </div>
+    <div class="vroom__text">
+      <span class="vroom__no mono">N.º 02 · Video</span>
+      <h3 class="vroom__title">Now or Never</h3>
+      <p class="vroom__meta">AP Studio, 2026<br /><em>Cinema tribute · 0:48 · Voice-over in Spanish</em></p>
+      <p class="vroom__desc">Film history cut to one line: whoever waits for the perfect shot dies with a full magazine. Script and edit made in the studio; the film excerpts belong to their owners.</p>
+      <div class="vroom__actions">
+        <button class="btn btn--solid btn--sm" type="button" data-vroom-sound>Watch with sound <span aria-hidden="true">▶</span></button>
+      </div>
+    </div>
+  </template>
+  <template data-work="drop">
+    <div class="vroom__media vroom__media--film">
+      <video muted loop playsinline autoplay poster="assets/img/gallery/drop-poster-169.webp" data-src="assets/video/drop-720.mp4"></video>
+    </div>
+    <div class="vroom__text">
+      <span class="vroom__no mono">N.º 03 · Short film</span>
+      <h3 class="vroom__title">AP Studio Drop</h3>
+      <p class="vroom__meta">AP Studio, 2026<br /><em>Film · 0:38 · Edit, type and sound</em></p>
+      <p class="vroom__desc">The manifesto of AP Studio in thirty-eight seconds: una mente, sin moldes, sin techo. Create to achieve. Edit, motion type and sound made in the studio.</p>
+      <div class="vroom__actions">
+        <button class="btn btn--solid btn--sm" type="button" data-vroom-film>Watch with sound <span aria-hidden="true">▶</span></button>
+      </div>
+    </div>
+  </template>
+  <template data-work="spacex">
+    <div class="vroom__media vroom__media--art vroom__media--tall">
+      <div class="vroom__panes">
+        <img class="is-on" src="assets/img/gallery/space-closer.webp" width="1200" height="1500" alt="Poster: a Starship seen from above, breaking into particles, with a huge blurred moon behind it. Above, an X with a long arc and the line Space is closer than you think." loading="lazy" />
+      </div>
+    </div>
+    <div class="vroom__text">
+      <span class="vroom__no mono">N.º 04 · Image</span>
+      <h3 class="vroom__title">Space is closer</h3>
+      <p class="vroom__meta">AP Studio, 2026<br /><em>Fan art · Poster · Particles</em></p>
+      <p class="vroom__desc">A tribute to SpaceX: the ship on the pad, rebuilt grain by grain, with the Moon waiting behind it. Unofficial fan art, not affiliated with SpaceX. Original photo: SpaceX.</p>
+    </div>
+  </template>
+  <template data-work="next">
+    <div class="vroom__media vroom__media--art vroom__media--tall">
+      <div class="vroom__panes">
+        <img class="is-on" src="assets/img/gallery/next-v1.webp" width="1200" height="1500" alt="A study in progress for the next AP Studio piece." />
+      </div>
+    </div>
+    <div class="vroom__text">
+      <span class="vroom__no mono">N.º 05 · In progress</span>
+      <h3 class="vroom__title">Next piece</h3>
+      <p class="vroom__meta">AP Studio, 2026<br /><em>Study · still in the studio</em></p>
+      <p class="vroom__desc">The next piece is being made in the studio. Until it's finished, this study keeps its place on the wall.</p>
+    </div>
+  </template>
+
+  <script defer src="lib/three.min.js"></script>
+  <script defer src="lib/lenis.min.js?v=20261123j"></script>
+  <script defer src="lib/manifest.js?v=20261205b"></script>
+  <script defer src="main.js?v=20261205d"></script>
+  <script defer src="archive.js?v=20261205c"></script>
+  <script defer src="flow.js?v=20261203b"></script>
+</body>
+</html>

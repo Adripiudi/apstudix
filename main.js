@@ -2961,7 +2961,7 @@
       var v = function (n) { return (form.elements[n] && form.elements[n].value || "").trim(); };
       var subject = "New project: " + v("tipo") + (v("empresa") ? " — " + v("empresa") : "");
       var body = "Hi,\n\n" + v("mensaje") + "\n\n— " + v("nombre") + (v("empresa") ? "\n" + v("empresa") : "");
-      window.location.href = "mailto:" + (data.email || "rth@gmail.com") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      window.location.href = "mailto:" + (data.email || "adriperezwurth@gmail.com") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       if (note) note.textContent = "Done. Your email app opened with the message ready.";
     });
   }

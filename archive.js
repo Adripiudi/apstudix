@@ -1,6 +1,6 @@
 /* =========================================================================
    AP Studio · Archive in motion (v7.2, 2026-12-03)
-   One WebGL stage, one motion: Orbit. The five works ride a ring that never
+   One WebGL stage, one motion: Orbit. The six works ride a ring that never
    stops turning. Every card has the same size and the same 16:10 frame (the
    image or clip is cropped like object-fit: cover, never stretched) and always
    faces the camera. The card at the focal point (front of the ring) is a touch
@@ -110,7 +110,7 @@
   var coversReady = new Promise(function (resolve) {
     if (!isFile) { resolve(null); return; }
     var s = document.createElement("script");
-    s.src = "assets/js/archive-covers.js?v=20261205b";
+    s.src = "assets/js/archive-covers.js?v=20261209a";
     s.onload = function () { resolve(window.ARCHIVE_COVERS || null); };
     s.onerror = function () { resolve(null); };
     document.head.appendChild(s);
@@ -124,7 +124,7 @@
     clipsReady = new Promise(function (resolve) {
       if (!isFile) { resolve(null); return; }
       var s = document.createElement("script");
-      s.src = "assets/js/archive-clips.js?v=20261205b";
+      s.src = "assets/js/archive-clips.js?v=20261209a";
       s.onload = function () { resolve(window.ARCHIVE_CLIPS || {}); };
       s.onerror = function () { resolve({}); };
       document.head.appendChild(s);
